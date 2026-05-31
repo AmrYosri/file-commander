@@ -11,7 +11,7 @@ const fs = require("fs/promises");
     let existingFileHandle;
     try {
       existingFileHandle = await fs.open(path, "r");
-      existingFileHandle.close;
+      existingFileHandle.close();
       return console.log(`the file ${path} already exists.`);
     } catch (e) {
       const newFileHandle = await fs.open(path, "w");
@@ -53,7 +53,8 @@ const fs = require("fs/promises");
     if (addedContent === content) return;
     try {
       const fileHandle = await fs.open(path, "a");
-      fileHandle.write(content);
+      await fileHandle.write(content);
+      await fileHandle.close();
       addedContent = content;
       console.log("the content was added successfully");
     } catch (error) {
